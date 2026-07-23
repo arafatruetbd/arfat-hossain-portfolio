@@ -16,14 +16,14 @@ import { buttonStyles } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative flex flex-1 items-center overflow-hidden bg-navy-950 bg-grid-pattern pt-24 pb-10 sm:pt-28 lg:py-16 xl:py-24 text-white opacity-95 w-full max-w-full min-w-0">
+    <section className="relative flex flex-1 items-center overflow-hidden bg-navy-950 bg-grid-pattern pt-24 pb-10 sm:pt-28 lg:py-16 xl:py-24 text-white opacity-95">
       {/* Background glow accents */}
       <div className="emerald-glow -top-20 -left-20 opacity-40 pointer-events-none" />
       <div className="emerald-glow bottom-0 right-0 opacity-40 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 min-w-0 w-full max-w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 min-w-0">
         {/* 3-Column Responsive Grid Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(330px,1.05fr)_minmax(170px,0.42fr)] gap-5 sm:gap-8 xl:gap-10 items-start lg:items-center w-full max-w-full min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(330px,1.05fr)_minmax(170px,0.42fr)] gap-5 sm:gap-8 xl:gap-10 items-start lg:items-center min-w-0">
           
           {/* Column 1: Left Content (Spans 2 rows on desktop) */}
           <div className="lg:col-span-1 lg:row-span-2 space-y-3 sm:space-y-3.5 xl:space-y-5 lg:self-center min-w-0 w-full max-w-full">
