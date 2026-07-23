@@ -11,7 +11,7 @@ export function Contact() {
     name: "",
     email: "",
     message: "",
-    website: "",
+    company_url: "",
   });
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
@@ -39,7 +39,7 @@ export function Contact() {
 
       if (res.ok && result?.success) {
         setEmailSent(true);
-        setFormData({ name: "", email: "", message: "", website: "" });
+        setFormData({ name: "", email: "", message: "", company_url: "" });
         return;
       }
 
@@ -162,15 +162,15 @@ export function Contact() {
                     className="absolute -left-[10000px] h-px w-px overflow-hidden opacity-0 pointer-events-none"
                     aria-hidden="true"
                   >
-                    <label htmlFor="contact-website">Website</label>
+                    <label htmlFor="contact-fax99">Fax</label>
                     <input
-                      id="contact-website"
-                      name="website"
+                      id="contact-fax99"
+                      name="company_url"
                       type="text"
                       tabIndex={-1}
-                      autoComplete="off"
-                      value={formData.website}
-                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                      autoComplete="new-password"
+                      value={formData.company_url}
+                      onChange={(e) => setFormData({ ...formData, company_url: e.target.value })}
                     />
                   </div>
 

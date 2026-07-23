@@ -18,7 +18,7 @@ type ContactPayload = {
   name?: unknown;
   email?: unknown;
   message?: unknown;
-  website?: unknown;
+  company_url?: unknown;
 };
 
 const globalRateLimit = globalThis as typeof globalThis & {
@@ -103,7 +103,7 @@ export async function POST(request: Request) {
   }
 
   // Bots commonly populate fields that are hidden from real visitors.
-  if (typeof body.website === "string" && body.website.trim()) {
+  if (typeof body.company_url === "string" && body.company_url.trim()) {
     return NextResponse.json({ success: true }, { status: 200 });
   }
 
@@ -183,28 +183,49 @@ export async function POST(request: Request) {
         reply_to: email,
         subject: `New portfolio message from ${subjectName}`,
         text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-        html: `
-          <h2>New portfolio message</h2>
-          <p><strong>Name:</strong> ${safeName}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
-          <p><strong>Message:</strong></p>
-          <p>${safeMessage}</p>
-        `,
+        html: [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>',
+          '<body style="margin:0;padding:24px;font-family:Arial,Helvetica,sans-serif;background:#f9fafb;color:#111827">',
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:8px;border:1px solid #e5e7eb">',
+          '<tr><td style="padding:28px 32px">',
+          `<h2 style="margin:0 0 20px;font-size:20px;color:#111827">New portfolio message</h2>`,
+          `<p style="margin:0 0 8px;font-size:14px"><strong>Name:</strong> ${safeName}</p>`,
+          `<p style="margin:0 0 16px;font-size:14px"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color:#059669">${safeEmail}</a></p>`,
+          '<hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0">',
+          `<p style="margin:0 0 8px;font-size:14px;font-weight:600">Message:</p>`,
+          `<p style="margin:0;font-size:14px;line-height:1.6;color:#374151">${safeMessage}</p>`,
+          '</td></tr>',
+          '<tr><td style="padding:16px 32px;font-size:12px;color:#9ca3af;border-top:1px solid #e5e7eb">',
+          'Sent from your portfolio contact form at arfathossain.dev',
+          '</td></tr>',
+          '</table>',
+          '</body></html>',
+        ].join(''),
       }),
       cache: "no-store",
     });
 
+    const result = (await response.json().catch(() => null)) as {
+      id?: string;
+      statusCode?: number;
+      message?: string;
+      name?: string;
+    } | null;
+
     if (!response.ok) {
-      console.error(`Resend rejected a contact email with status ${response.status}.`);
+      console.error(
+        `Resend rejected a contact email with status ${response.status}:`,
+        JSON.stringify(result)
+      );
       return jsonError(
         "Your message could not be delivered. Please try again or use the direct email button.",
         502
       );
     }
 
-    const result = (await response.json()) as { id?: string };
-
-    if (!result.id) {
+    if (!result?.id) {
       console.error("Resend accepted the request without returning an email ID.");
       return jsonError(
         "Your message could not be confirmed. Please try again or use the direct email button.",
