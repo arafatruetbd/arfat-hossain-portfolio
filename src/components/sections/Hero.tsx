@@ -37,9 +37,9 @@ export function Hero() {
             </div>
 
             {/* Headline with exact wrapping */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[54px] 2xl:text-[64px] font-extrabold tracking-tight leading-[1.1] text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[50px] 2xl:text-[60px] font-extrabold tracking-tight leading-[1.22] text-white">
               I build secure,<br className="hidden sm:inline" />{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
+              <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
                 scalable digital products.
               </span>
             </h1>
